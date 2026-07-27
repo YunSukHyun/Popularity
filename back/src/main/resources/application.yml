@@ -1,0 +1,46 @@
+server:
+  port: 8090
+  error:
+    whitelabel:
+      enabled: true
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-uri: http://localhost:8090/login/oauth2/code/google
+            scope:
+              - email
+              - profile
+app:
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/popularity
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PW}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format-sql: true
+#        boot:
+#          allow_jdbc_metadata_access: false
+jwt:
+  secret: ${JWT_SECRET}
+
+firebase:
+  bucket-name: popularity-measure-creator.firebasestorage.app
+  service-account-path: ${FIREBASE_SERVICE_ACCOUNT_PATH}
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

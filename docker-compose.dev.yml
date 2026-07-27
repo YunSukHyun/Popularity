@@ -1,0 +1,96 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: popularity-mysql-dev
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-popularity}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PW}
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql_dev_data:/var/lib/mysql
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./back
+      dockerfile: Dockerfile.dev
+
+    container_name: popularity-backend-dev
+    restart: unless-stopped
+    working_dir: /app
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    ports:
+      - "8090:8090"
+
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-popularity}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PW}
+
+      JWT_SECRET: ${JWT_SECRET}
+
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      GOOGLE_REDIRECT_URI: http://localhost:8090/login/oauth2/code/google
+
+      FIREBASE_SERVICE_ACCOUNT_PATH: file:/run/secrets/firebase-service-account.json
+
+      FRONTEND_URL: http://localhost:5173
+      COOKIE_SECURE: "false"
+      COOKIE_SAME_SITE: Lax
+
+    volumes:
+      - ./back:/app
+      - gradle_cache:/root/.gradle
+      - ./secrets/firebase-service-account.json:/run/secrets/firebase-service-account.json:ro
+
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile.dev
+
+    container_name: popularity-frontend-dev
+    restart: unless-stopped
+    working_dir: /app
+
+    depends_on:
+      - backend
+
+    ports:
+      - "5173:5173"
+
+    environment:
+      VITE_BASE_URL: http://localhost:8090
+
+    volumes:
+      - ./front:/app
+      - bun_cache:/root/.bun
+      - frontend_node_modules:/app/node_modules
+
+volumes:
+  mysql_dev_data:
+  gradle_cache:
+  bun_cache:
+  frontend_node_modules:

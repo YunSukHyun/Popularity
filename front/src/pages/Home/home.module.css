@@ -1,0 +1,8 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  height: 93vh;
+  align-items: center;
+  overflow: auto;
+  background-color: #f2f2f2;
+}

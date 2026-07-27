@@ -1,0 +1,157 @@
+@import url("https://fonts.googleapis.com/css2?family=Domine&display=swap");
+.selected {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 50%;
+  background-color: rgba(219, 215, 212, 0.5);
+}
+
+@media screen and (max-width: 600px) {
+  .selected {
+    max-height: 46.5vh;
+  }
+}
+
+.afterSelect {
+  width: 100%;
+  text-align: center;
+  padding: 4px;
+  font-size: large;
+  font-weight: bold;
+}
+
+.toServer {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.home {
+  font-family: "Domine", serif;
+  font-size: 1.5em;
+  margin: 0.5em;
+}
+.home:hover {
+  color: dodgerblue;
+}
+.first {
+  background-color: rgba(212, 175, 55, 0.8);
+}
+.second {
+  background-color: rgba(192, 192, 192, 0.8);
+}
+.third {
+  background-color: rgba(205, 127, 50, 0.8);
+}
+
+.toServer img {
+  margin: 4px;
+  width: 126px;
+  height: 147px;
+}
+
+.toServer img:hover {
+  opacity: 0.8;
+}
+
+.submitBtn {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #fff7c2, #ffe27a, #fff2b0);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #5c4300;
+  cursor: pointer;
+  margin-bottom: 36px;
+  box-shadow:
+    0 0 8px rgba(255, 223, 100, 0.7),
+    0 0 18px rgba(255, 240, 180, 0.5);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 0 12px rgba(255, 223, 100, 0.9),
+    0 0 24px rgba(255, 240, 180, 0.7);
+  filter: brightness(1.05);
+}
+
+.voted {
+  width: 100%;
+  padding: 8px;
+  background-color: #f2f2f2;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: not-allowed;
+}
+
+.submitBtn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.submitBtn::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -120%;
+  width: 60%;
+  height: 180%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 30%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.2) 70%,
+    transparent 100%
+  );
+  transform: rotate(20deg);
+  animation: sparkleSweep 2.2s linear infinite;
+}
+
+.submitBtn::after {
+  content: "✦";
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(255, 240, 180, 0.8);
+  animation: twinkle 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleSweep {
+  0% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.8) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+
+.warn {
+  font-weight: bold;
+  font-size: large;
+  margin: 2em 1em;
+}
